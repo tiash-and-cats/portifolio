@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+* { box-sizing: border-box; }
+
+:root {
+  --blue-white: #e2e2f2;
+  
+  --blue-1: #000012;
+  --blue-1-2: #000040;
+  --blue-2: navy;
+  --blue-3: darkblue;
+  --blue-4: mediumblue;
+  --blue-5: blue;
+  
+  --blue-6: midnightblue;
+  
+  --vermilion: #C73529;
+  --vermilion-white: #F7F5F2;
+  
+  font-family: Ubuntu, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  color: color-mix(in srgb, transparent 40%, currentcolor);
+}
+
+a-badge {
+  --color: attr(color type(<color>), var(--badge-color, var(--blue-4)));
+  
+  display: inline-block;
+  color: oklch(from var(--color) calc((0.65 - l) * 1000) 0 0);
+  padding: 4px 10px;
+  border-radius: 25px;
+  background-color: var(--color);
+  margin-top: 8px;
+}
+
+html, body { padding: 0; margin: 0; overflow-x: clip; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: Poppins, sans-serif;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 3rem; }
+h3 { font-size: 2.5rem; }
+
+header {
+  background-color: var(--blue-1);
+  color: var(--blue-white);
+}
+
+nav {
+  width: min(100vw, 800px);
+  margin: auto;
+  padding: 0.5rem;
+  padding-bottom: 0;
+}
+
+nav a {
+  color: var(--blue-white) !important;
+  display: inline-block;
+  text-align: center;
+  padding: 0.5rem 0.875rem;
+  text-decoration: none;
+  font-size: 1.0625rem;
+  border-radius: 0.3125rem;
+}
+
+/* Change the color of links on mouse-over */
+nav a:hover {
+  background-color: var(--blue-1-2);
+}
+
+nav a.contact {
+  background-color: var(--vermilion);
+  color: var(--vermilion-white);
+}
+
+nav a.contact:hover {
+  background-color: color-mix(in srgb, orange 20%, var(--vermilion));
+  color: var(--vermilion-white);
+}
+
+kind-consideration::after {
+  content: "";
+  display: inline-block;
+  width: 0.125ch;
+  height: 1.25em;
+  background-color: currentcolor;
+  vertical-align: text-bottom;
+  animation: sharp-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  kind-consideration::after {
+    animation: none;
+  }
+}
+
+hgroup > h1 {
+  margin-bottom: 0;
+}
+
+hgroup > p {
+  margin-top: 0;
+}
+
+hgroup {
+  margin-bottom: 2.345rem;
+}
+
+@keyframes sharp-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+header::after {
+  content: "";
+  width: calc(100vw - 0.9rem);
+  display: block;
+  height: 2.0625rem;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;  
+  background-image: url("header-trans.svg");
+}
+
+article {
+  padding-inline: 1rem;
+  padding-block: 2rem;
+  width: min(100vw, 800px);
+  margin: auto;
+}
+
+section::after {
+  content: "";
+  width: calc(100vw - 0.9rem);
+  display: block;
+  height: 6.9375rem;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+#me {
+  background-color: var(--blue-2);
+  color: var(--blue-white);
+}
+
+#me::after {
+  background-image: url("me-trans.svg");
+}
+
+#pro {
+  background-color: var(--blue-4);
+  color: var(--blue-white);
+}
+
+#pro::after {
+  background-image: url("pro-trans.svg");
+}
+
+#prj {
+  background-color: var(--blue-6);
+  color: var(--blue-white);
+}
+
+#prj p {
+  font-size: 2rem;
+}
+
+#prj::after {
+  background-image: url("prj-trans.svg");
+}
+
+#talk {
+  background-color: var(--vermilion);
+  color: var(--vermilion-white);
+}
+
+#talk::after {
+  background-image: url("talk-trans.svg");
+}
+
+body > footer {
+  background-color: var(--blue-1);
+  color: var(--blue-white);
+}
+
+/***************************************************** PROJECTS */
+
+#nvgif {
+  background-color: #7C0094;
+  color: white;
+  
+  --badge-color: color-mix(in srgb, magenta 40%, #7C0094);
+}
+
+#nvgif .logo {
+  font-family: Verdana;
+}
+
+#nvgif::after {
+  background-image: url("nvgif-trans.svg");
+}
+
+#finder {
+  background-color: #ffffff;
+  
+  --badge-color: #dddddd;
+}
+
+#finder::after {
+  background-image: url("finder-trans.svg");
+}
+
+#popcorn-os {
+  background-color: #ebd17c;
+  
+  --badge-color: color-mix(in srgb, goldenrod 40%, #ebd17c);
+}
+
+#popcorn-os popcorn-o {
+  font-family: serif;
+  font-weight: normal;
+  color: #3f48cc;
+}
+
+#popcorn-os p-os {
+  font-family: serif;
+  font-weight: normal;
+  color: #880015;
+}
+
+#popcorn-os::after {
+  background-image: url("popcorn-os-trans.svg");
+}
+
+#website {
+  background-color: #163b16;
+  color: #e8f3e8;
+  
+  --badge-color: #2f7a2f;
+}
+
+#website::after {
+  background-image: url("website-trans.svg");
+}
