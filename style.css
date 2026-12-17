@@ -41,7 +41,7 @@ a-badge {
   margin-top: 8px;
 }
 
-html, body { padding: 0; margin: 0; overflow-x: clip; }
+html, body { padding: 0; margin: 0; /*overflow-x: clip;*/ }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: Poppins, sans-serif;
@@ -61,15 +61,16 @@ header {
 }
 
 nav {
-  width: min(100vw, 800px);
+  width: min(100%, 800px);
   margin: auto;
   padding: 0.5rem;
-  padding-bottom: 0;
+  padding-top: 1rem;
+  /*padding-bottom: 0;*/
 }
 
 nav a {
   color: var(--blue-white) !important;
-  display: inline-block;
+  /*display: inline-block;*/
   text-align: center;
   padding: 0.5rem 0.875rem;
   text-decoration: none;
@@ -92,6 +93,35 @@ nav a.contact:hover {
   color: var(--vermilion-white);
 }
 
+nav aside {
+  display: inline;
+  float: right;
+}
+
+@media screen and (max-width: 600px) {
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  
+  nav a {
+    text-align: left;
+  }
+  
+  nav aside {
+    float: initial;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  
+  .social {
+    width: 100% !important;
+    text-align: left !important;
+  }
+}
+
 kind-consideration::after {
   content: "";
   display: inline-block;
@@ -109,16 +139,14 @@ kind-consideration::after {
 }
 
 .social {
-  padding: 0.625rem 1.25rem;
-  font-size: 1.25rem;
-  width: 30px;
+  width: 1.875rem;
   text-align: center;
   text-decoration: none;
-  margin: 5px 2px;
+  /*margin: 0.3125rem 0.125rem;*/
 }
 
 .social:hover {
-  opacity: 0.9;
+  opacity: 0.8;
 }
 
 /* LinkedIn brand blue: #0A66C2 */
@@ -156,7 +184,7 @@ hgroup {
 
 header::after {
   content: "";
-  width: calc(100vw - 0.9rem);
+  width: 100%;
   display: block;
   height: 2.0625rem;
   background-repeat: no-repeat;
@@ -168,13 +196,13 @@ header::after {
 article {
   padding-inline: 1rem;
   padding-block: 2rem;
-  width: min(100vw, 800px);
+  width: min(100%, 800px);
   margin: auto;
 }
 
 section::after {
   content: "";
-  width: calc(100vw - 0.9rem);
+  width: 100%;
   display: block;
   height: 6.9375rem;
   background-repeat: no-repeat;

@@ -21,27 +21,37 @@ customElements.define("kind-consideration", class extends HTMLElement {
       "architectural analysis",
       "open-source appreciation"
     ];
+    
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let phraseIndex = 0;
     let charIndex = 0;
     let deleting = false;
+    let timer;
 
     const tick = () => {
       const phrase = phrases[phraseIndex];
 
+      if (reducedMotion.matches) {
+        this.textContent = phrase;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        deleting = false;
+        charIndex = 0;
+        timer = setTimeout(tick, 3000);
+        return;
+      }
+
       if (!deleting) {
         charIndex++;
-
         this.textContent = phrase.slice(0, charIndex);
 
         if (charIndex >= phrase.length) {
           deleting = true;
-          setTimeout(tick, 1500);
+          timer = setTimeout(tick, 1500);
           return;
         }
       } else {
         charIndex--;
-
         this.textContent = phrase.slice(0, charIndex);
 
         if (charIndex <= 0) {
@@ -50,10 +60,15 @@ customElements.define("kind-consideration", class extends HTMLElement {
         }
       }
 
-      setTimeout(tick, (deleting ? 40 : 80) * (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 2 : 1));
+      timer = setTimeout(tick, deleting ? 40 : 80);
     };
 
+    this.stopTyping = () => clearTimeout(timer);
     tick();
+  }
+  
+  disconnectedCallback() {
+    this.stopTyping?.();
   }
 });
 
